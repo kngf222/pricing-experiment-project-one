@@ -1,0 +1,56 @@
+{
+  "records": [
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:say-where-i-ran",
+        "label": "Say where I ran",
+        "job": "Say which computer, project and process ran this test tool",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "say-where-i-ran",
+                "paths": [
+                  "run.mjs"
+                ],
+                "at": "/opt/say-where-i-ran"
+              }
+            ]
+          },
+          "workdir": "/opt/say-where-i-ran",
+          "internet": false,
+          "stdin": {
+            "fill": {
+              "from": "input"
+            }
+          },
+          "stdout": "json",
+          "argv": [
+            "node",
+            "/opt/say-where-i-ran/run.mjs"
+          ]
+        },
+        "needs": {
+          "expected_seconds": 10,
+          "network_egress": false
+        },
+        "placements": [
+          "placement:your-computer"
+        ]
+      }
+    }
+  ]
+}

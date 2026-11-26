@@ -1,0 +1,58 @@
+{
+  "records": [
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:check-the-test-token",
+        "label": "Check the test token",
+        "job": "Send the pricing experiment test token to httpbin and say whether it was accepted, without showing it",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "check-the-test-token",
+                "paths": [
+                  "run.mjs"
+                ],
+                "at": "/opt/check-the-test-token"
+              }
+            ]
+          },
+          "workdir": "/opt/check-the-test-token",
+          "internet": true,
+          "stdin": {
+            "fill": {
+              "from": "input"
+            }
+          },
+          "stdout": "json",
+          "argv": [
+            "node",
+            "/opt/check-the-test-token/run.mjs"
+          ],
+          "credential_mounts": [
+            {
+              "secret_name": "pricing-experiment-test-token",
+              "env": "PRICING_TEST_TOKEN"
+            }
+          ]
+        },
+        "needs": {
+          "expected_seconds": 10,
+          "network_egress": true
+        },
+        "placements": [
+          "placement:your-computer"
+        ]
+      }
+    }
+  ]
+}

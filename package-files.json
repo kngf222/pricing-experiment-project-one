@@ -1,0 +1,29 @@
+{
+  "tool:say-where-i-ran": [
+    {
+      "package": "say-where-i-ran",
+      "paths": [
+        "run.mjs"
+      ],
+      "at": "/opt/say-where-i-ran"
+    }
+  ],
+  "tool:add-two-numbers": [
+    {
+      "package": "add-two-numbers",
+      "paths": [
+        "run.mjs"
+      ],
+      "at": "/opt/add-two-numbers"
+    }
+  ],
+  "tool:check-the-test-token": [
+    {
+      "package": "check-the-test-token",
+      "paths": [
+        "run.mjs"
+      ],
+      "at": "/opt/check-the-test-token"
+    }
+  ]
+}

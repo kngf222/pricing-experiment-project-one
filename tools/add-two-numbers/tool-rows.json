@@ -1,0 +1,59 @@
+{
+  "records": [
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:add-two-numbers",
+        "label": "Add two numbers",
+        "job": "Add two numbers (a test tool)",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            }
+          }
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "add-two-numbers",
+                "paths": [
+                  "run.mjs"
+                ],
+                "at": "/opt/add-two-numbers"
+              }
+            ]
+          },
+          "workdir": "/opt/add-two-numbers",
+          "internet": false,
+          "stdin": {
+            "fill": {
+              "from": "input"
+            }
+          },
+          "stdout": "json",
+          "argv": [
+            "node",
+            "/opt/add-two-numbers/run.mjs"
+          ]
+        },
+        "needs": {
+          "expected_seconds": 10,
+          "network_egress": false
+        },
+        "placements": [
+          "placement:your-computer"
+        ]
+      }
+    }
+  ]
+}
